@@ -1,0 +1,95 @@
+{
+  "source_filename": "reviews_Clothing_Shoes_and_Jewelry_5.json.gz",
+  "source_sha256": "b87037787e9d5374ce72995a29ac192cde1573513c31abfd4ca7781d802b1e22",
+  "seed": 42,
+  "cleaning_counts": {
+    "source_rows": 278677,
+    "missing_product_or_review": 24,
+    "cleaned_rows": 278653,
+    "duplicate_normalized_text_entries": 422,
+    "conflicting_normalized_text_keys": 22,
+    "ml_eligible_unique_rows": 278209
+  },
+  "original_rating_sentiment_counts": {
+    "positive": 221597,
+    "neutral": 30425,
+    "negative": 26655
+  },
+  "full_cleaned": {
+    "rows": 278653,
+    "products": 23033,
+    "class_counts": {
+      "negative": 26652,
+      "neutral": 30423,
+      "positive": 221578
+    }
+  },
+  "ml_eligible_counts": {
+    "negative": 26621,
+    "neutral": 30391,
+    "positive": 221197
+  },
+  "label_map": {
+    "negative": 0,
+    "neutral": 1,
+    "positive": 2
+  },
+  "splits": {
+    "train": {
+      "rows": 30000,
+      "products": 12071,
+      "class_counts": {
+        "negative": 2871,
+        "neutral": 3277,
+        "positive": 23852
+      }
+    },
+    "validation": {
+      "rows": 5000,
+      "products": 1802,
+      "class_counts": {
+        "negative": 479,
+        "neutral": 546,
+        "positive": 3975
+      }
+    },
+    "test": {
+      "rows": 5000,
+      "products": 1843,
+      "class_counts": {
+        "negative": 479,
+        "neutral": 546,
+        "positive": 3975
+      }
+    }
+  },
+  "training_class_weights": {
+    "negative": 3.4831069313827934,
+    "neutral": 3.051571559353067,
+    "positive": 0.41925205433506624
+  },
+  "training_weights_in_label_order": [
+    3.4831069313827934,
+    3.051571559353067,
+    0.41925205433506624
+  ],
+  "demo": {
+    "rows": 9987,
+    "products": 341,
+    "class_counts": {
+      "negative": 931,
+      "neutral": 1071,
+      "positive": 7985
+    },
+    "selection": "complete product groups with >=15 valid reviews in separate demo product pool",
+    "ml_split_review_id_overlap": 0
+  },
+  "checks": {
+    "split_review_id_overlap": 0,
+    "split_normalized_text_overlap": 0,
+    "split_product_overlap": 0,
+    "demo_ml_split_product_overlap": 0,
+    "demo_ml_split_normalized_text_overlap": 0,
+    "all_sample_rows_real": true
+  }
+}
