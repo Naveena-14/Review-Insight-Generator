@@ -49,3 +49,8 @@ yarn-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Exported inference artifacts and local test caches
+*.onnx
+*.onnx.data
+.pytest_cache/

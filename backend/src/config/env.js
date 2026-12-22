@@ -12,6 +12,8 @@ function resolveFromBackend(value, fallbackRelative) {
 
 const env = {
   nodeEnv: process.env.NODE_ENV || "development",
+  publicDemo: process.env.NODE_ENV === "production" || process.env.PUBLIC_DEMO_MODE === "true",
+  mlServiceToken: process.env.ML_SERVICE_TOKEN || "",
   port: Number(process.env.PORT) || 5000,
   mongodbUri: (process.env.MONGODB_URI || "").trim(),
   mlServiceUrl: (process.env.ML_SERVICE_URL || "http://127.0.0.1:8000").replace(

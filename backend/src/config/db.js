@@ -44,6 +44,8 @@ async function connectDB() {
     await mongoose.connect(env.mongodbUri, {
       serverSelectionTimeoutMS: 10000,
       maxPoolSize: 10,
+      autoIndex: !env.publicDemo,
+      autoCreate: !env.publicDemo,
     });
     connectionState.connected = true;
     connectionState.lastError = null;

@@ -1,3 +1,4 @@
+const env = require("../config/env");
 const { getDBStatus } = require("../config/db");
 
 function requireDB(_req, res, next) {
@@ -9,7 +10,7 @@ function requireDB(_req, res, next) {
       message: status.configured
         ? "MongoDB Atlas is currently unreachable. Verify your network/IP allowlist and MONGODB_URI."
         : "MONGODB_URI is not configured in backend/.env. Add your MongoDB Atlas connection string and restart the server.",
-      details: status.error || null,
+      details: env.publicDemo ? null : status.error || null,
     });
   }
   return next();

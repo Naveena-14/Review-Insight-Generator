@@ -109,7 +109,7 @@ export function ModelMetricsPage() {
               type="text"
               value={sampleSummary}
               onChange={(e) => setSampleSummary(e.target.value)}
-              placeholder="Optional summary (e.g. Great quality, runs slightly small)"
+              placeholder="Optional summary (metadata only; model uses review text)"
               className="w-full h-9 rounded-xl border bg-bg px-3 text-xs text-fg focus:outline-none focus:ring-2 focus:ring-accent"
             />
             <textarea

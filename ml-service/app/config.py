@@ -14,6 +14,9 @@ def _resolve_model_path(raw_path: str) -> Path:
 
 
 class Settings:
+    ML_SERVICE_TOKEN: str = os.getenv("ML_SERVICE_TOKEN", "")
+    HOSTED: bool = os.getenv("ML_HOSTED", "false").lower() == "true"
+    INFERENCE_ENGINE: str = os.getenv("INFERENCE_ENGINE", "torch").lower()
     HOST: str = os.getenv("HOST", "127.0.0.1")
     PORT: int = int(os.getenv("PORT", "8000"))
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "info")

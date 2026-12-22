@@ -12,7 +12,7 @@ import {
   MessageSquareText,
   FileSpreadsheet,
 } from "lucide-react";
-import { api } from "../services/api";
+import { api, PUBLIC_DEMO } from "../services/api";
 import { useToast } from "../context/ToastContext";
 import { Card } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
@@ -219,16 +219,16 @@ export function ReviewsPage() {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search review text, summary, or ASIN..."
+              placeholder={PUBLIC_DEMO ? "Search product ASIN..." : "Search review text, summary, or ASIN..."}
               className="w-full h-9 rounded-xl border bg-bg pl-9 pr-3 text-xs text-fg focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => { setCsvResult(null); setCsvFile(null); setCsvModalOpen(true); }}>
+            <Button variant="outline" size="sm" disabled={PUBLIC_DEMO} onClick={() => { setCsvResult(null); setCsvFile(null); setCsvModalOpen(true); }}>
               <Upload className="h-3.5 w-3.5" />
               Import CSV
             </Button>
-            <Button size="sm" onClick={openCreateModal}>
+            <Button size="sm" disabled={PUBLIC_DEMO} onClick={openCreateModal}>
               <Plus className="h-3.5 w-3.5" />
               Add Review
             </Button>
@@ -382,7 +382,7 @@ export function ReviewsPage() {
               </thead>
               <tbody className="divide-y">
                 {reviews.map((r) => {
-                  const isEditable = r.source !== "dataset";
+                  const isEditable = !PUBLIC_DEMO && r.source !== "dataset";
                   return (
                     <tr key={r.reviewId} className="hover:bg-elevated/40 transition-colors align-top">
                       <td className="py-3.5 pr-3 whitespace-nowrap">
@@ -429,7 +429,7 @@ export function ReviewsPage() {
                             variant="ghost"
                             size="icon"
                             title="Analyze with DistilBERT"
-                            disabled={analyzingId === r.reviewId}
+                            disabled={PUBLIC_DEMO || analyzingId === r.reviewId}
                             onClick={() => handleAnalyze(r.reviewId)}
                             className="h-8 w-8 text-accent"
                           >
@@ -546,7 +546,7 @@ export function ReviewsPage() {
               <Button
                 variant="primary"
                 size="sm"
-                disabled={analyzingId === viewingReview.reviewId}
+                disabled={PUBLIC_DEMO || analyzingId === viewingReview.reviewId}
                 onClick={() => handleAnalyze(viewingReview.reviewId)}
               >
                 <Sparkles className="h-3.5 w-3.5" />

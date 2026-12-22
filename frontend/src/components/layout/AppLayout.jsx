@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
-import { api } from "../../services/api";
+import { api, PUBLIC_DEMO } from "../../services/api";
 
 export function AppLayout() {
   const [collapsed, setCollapsed] = useState(() => {
@@ -63,6 +63,7 @@ export function AppLayout() {
       <div className="flex flex-1 flex-col min-w-0">
         <Header onOpenMobile={() => setMobileOpen(true)} systemHealth={systemHealth} />
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          {(PUBLIC_DEMO || systemHealth?.publicDemo) && <div className="mb-4 rounded-xl border bg-elevated px-4 py-3 text-xs text-fg-muted">Public portfolio demo: aggregate ratings and aspect insights, live text prediction and draft generation. Review excerpts and shared database edits are disabled.</div>}
           <Outlet context={{ systemHealth }} />
         </main>
       </div>

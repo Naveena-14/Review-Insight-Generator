@@ -1,5 +1,7 @@
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
 
+export const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === "true";
+
 export class ApiError extends Error {
   constructor(message, status, code, details = null) {
     super(message);

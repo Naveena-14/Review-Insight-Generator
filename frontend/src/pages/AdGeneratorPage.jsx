@@ -9,7 +9,7 @@ import {
   Sparkles,
   Info,
 } from "lucide-react";
-import { api } from "../services/api";
+import { api, PUBLIC_DEMO } from "../services/api";
 import { useToast } from "../context/ToastContext";
 import { Card, CardHeader, CardBody } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
@@ -378,7 +378,7 @@ export function AdGeneratorPage() {
                         )}
                         {copiedId === "draft" ? "Copied" : "Copy Text"}
                       </Button>
-                      <Button size="sm" onClick={handleSave} disabled={saving}>
+                      <Button size="sm" onClick={handleSave} disabled={PUBLIC_DEMO || saving}>
                         <Bookmark className="h-3.5 w-3.5" />
                         {saving ? "Saving…" : "Save Ad"}
                       </Button>
@@ -431,7 +431,7 @@ export function AdGeneratorPage() {
                           variant="ghost"
                           size="icon"
                           className="h-7 w-7 text-rose-500 hover:bg-rose-500/10"
-                          onClick={() => handleDeleteAd(ad._id)}
+                          disabled={PUBLIC_DEMO} onClick={() => handleDeleteAd(ad._id)}
                           title="Delete saved ad"
                         >
                           <Trash2 className="h-3.5 w-3.5" />

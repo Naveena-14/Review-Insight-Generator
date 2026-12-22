@@ -1,3 +1,4 @@
+const env = require("../config/env");
 const { z } = require("zod");
 const Review = require("../models/Review");
 const AspectAnalysis = require("../models/AspectAnalysis");
@@ -79,7 +80,7 @@ async function listReviews(req, res, next) {
     }
     if (search) {
       const rx = { $regex: escapeRegex(search), $options: "i" };
-      filter.$or = [{ review: rx }, { summary: rx }, { productId: rx }, { reviewId: rx }];
+      filter.$or = env.publicDemo ? [{ productId: rx }] : [{ review: rx }, { summary: rx }, { productId: rx }, { reviewId: rx }];
     }
 
     const allowedSort = new Set([

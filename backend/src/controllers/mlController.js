@@ -25,7 +25,7 @@ async function mlHealth(_req, res) {
   const health = await getMlHealth();
   res.status(health.reachable ? 200 : 503).json({
     success: health.reachable,
-    data: health,
+    data: env.publicDemo ? { reachable: health.reachable, status: health.status, model_loaded: health.model_loaded, model_name: health.model_name, device: health.device, max_length: health.max_length, ad_generation_provider: health.ad_generation_provider } : health,
   });
 }
 

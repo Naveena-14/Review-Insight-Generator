@@ -1,3 +1,4 @@
+const env = require("../config/env");
 const Review = require("../models/Review");
 const Product = require("../models/Product");
 const AspectAnalysis = require("../models/AspectAnalysis");
@@ -50,6 +51,8 @@ async function getOrComputeAspects({
   sampleLimit = 10000,
   maxExcerpts = 3,
 } = {}) {
+  // Public visitors may read cached results but cannot create or refresh them in MongoDB.
+  if (env.publicDemo) { forceRefresh = false; useMlService = false; }
   const isGlobal = !productId || productId === "all";
   const hasDateFilter = Boolean(startDate || endDate);
   const scopeKey = isGlobal ? "global" : `product:${productId}`;
@@ -108,7 +111,7 @@ async function getOrComputeAspects({
     analyzedAt: new Date(),
   };
 
-  if (persist && !hasDateFilter) {
+  if (persist && !hasDateFilter && !env.publicDemo) {
     await AspectAnalysis.findOneAndUpdate({ scopeKey }, { $set: docData }, { upsert: true });
 
     if (!isGlobal) {

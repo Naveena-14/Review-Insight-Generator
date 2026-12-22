@@ -138,9 +138,7 @@ class DistilBertSentimentService:
 
     def _prepare_text(self, text: str, summary: Optional[str] = None) -> str:
         clean_text = (text or "").strip()
-        clean_summary = (summary or "").strip()
-        if clean_summary and clean_summary.lower() not in clean_text.lower():
-            return f"{clean_summary}. {clean_text}"
+        # The training and evaluation notebook used review text alone.
         return clean_text
 
     def _run_batch(self, texts: List[str]) -> List[Tuple[str, float, Dict[str, float]]]:
@@ -236,4 +234,10 @@ class DistilBertSentimentService:
         }
 
 
-sentiment_service = DistilBertSentimentService()
+def make_sentiment_service():
+    if settings.INFERENCE_ENGINE == "onnx":
+        from app.services.onnx_sentiment import OnnxSentimentService
+        return OnnxSentimentService()
+    if settings.INFERENCE_ENGINE != "torch":
+        raise ValueError("INFERENCE_ENGINE must be torch or onnx.")
+    return DistilBertSentimentService()

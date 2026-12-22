@@ -16,7 +16,7 @@ async function requestMl(path, { method = "GET", body = null, timeoutMs = env.ml
   try {
     const response = await fetch(`${env.mlServiceUrl}${path}`, {
       method,
-      headers: body ? { "Content-Type": "application/json" } : undefined,
+      headers: { ...(body ? { "Content-Type": "application/json" } : {}), ...(env.mlServiceToken ? { "X-ML-Service-Token": env.mlServiceToken } : {}) },
       body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });

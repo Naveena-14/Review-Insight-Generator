@@ -1,3 +1,4 @@
+const env = require("../config/env");
 const { z } = require("zod");
 const Advertisement = require("../models/Advertisement");
 const Product = require("../models/Product");
@@ -224,7 +225,7 @@ async function generateAd(req, res, next) {
         aspect: a.aspect,
         positive_mentions: a.positive,
         total_mentions: a.mentions,
-        sample_quotes: (a.positiveExcerpts || []).map((e) => e.excerpt).slice(0, 2),
+        sample_quotes: env.publicDemo ? [] : (a.positiveExcerpts || []).map((e) => e.excerpt).slice(0, 2),
       }));
 
     const positivePercentage = product.reviewCount
@@ -286,6 +287,7 @@ async function generateAd(req, res, next) {
 
 async function listAds(req, res, next) {
   try {
+    if (env.publicDemo) return res.json({ success: true, data: [] });
     const filter = {};
     if (req.query.productId) {
       filter.productId = String(req.query.productId).trim();

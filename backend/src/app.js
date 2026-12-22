@@ -5,6 +5,7 @@ const morgan = require("morgan");
 const rateLimit = require("express-rate-limit");
 const env = require("./config/env");
 const apiRoutes = require("./routes");
+const { publicDemoMiddleware } = require("./middleware/publicDemo");
 const { sanitizeMiddleware } = require("./middleware/sanitize");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
@@ -43,8 +44,19 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "2mb" }));
-app.use(express.urlencoded({ extended: true, limit: "2mb" }));
+if (env.publicDemo) {
+  app.use("/api", publicDemoMiddleware);
+  app.use(["/api/ml/predict", "/api/ads/generate"], rateLimit({
+    windowMs: 60 * 1000,
+    max: 15,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: "Demo inference limit reached. Please try again in a minute." },
+  }));
+}
+const bodyLimit = env.publicDemo ? "64kb" : "2mb";
+app.use(express.json({ limit: bodyLimit }));
+app.use(express.urlencoded({ extended: true, limit: bodyLimit }));
 app.use(sanitizeMiddleware);
 
 if (env.nodeEnv !== "test") {

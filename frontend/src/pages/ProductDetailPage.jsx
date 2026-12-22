@@ -8,7 +8,7 @@ import {
   AlertCircle,
   Sparkles,
 } from "lucide-react";
-import { api } from "../services/api";
+import { api, PUBLIC_DEMO } from "../services/api";
 import { useToast } from "../context/ToastContext";
 import { Card, CardHeader, CardBody } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
@@ -291,7 +291,7 @@ export function ProductDetailPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    disabled={analyzingId === r.reviewId}
+                    disabled={PUBLIC_DEMO || analyzingId === r.reviewId}
                     onClick={() => handleAnalyze(r.reviewId)}
                   >
                     <Sparkles className="h-3 w-3" />
