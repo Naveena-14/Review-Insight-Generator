@@ -2,10 +2,13 @@ const Product = require("../models/Product");
 const Review = require("../models/Review");
 const { escapeRegex } = require("../middleware/sanitize");
 const { getOrComputeAspects } = require("../services/aspectService");
+const { parsePageQuery } = require("../middleware/validate");
 
 async function listProducts(req, res, next) {
   try {
-    const page = Math.max(1, Number(req.query.page) || 1);
+    const parsedPage = parsePageQuery(req, res);
+    if (!parsedPage.valid) return parsedPage.response;
+    const page = parsedPage.value;
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 24));
     const search = (req.query.search || "").trim();
     const minRating = req.query.minRating ? Number(req.query.minRating) : null;

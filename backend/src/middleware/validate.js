@@ -35,4 +35,46 @@ function validate(schema, target = "body") {
   };
 }
 
-module.exports = { requireDB, validate };
+const MAX_PAGE = 10000;
+
+function parsePageQuery(req, res) {
+  if (req.query.page === undefined) {
+    return { valid: true, value: 1 };
+  }
+
+  const rawPage = req.query.page;
+  if (
+    typeof rawPage !== "string" ||
+    !/^\d+$/.test(rawPage)
+  ) {
+    return {
+      valid: false,
+      response: res.status(400).json({
+        success: false,
+        error: "VALIDATION_ERROR",
+        message: "The page query parameter must be a positive integer.",
+      }),
+    };
+  }
+
+  const page = Number(rawPage);
+  if (
+    !Number.isFinite(page) ||
+    !Number.isSafeInteger(page) ||
+    page < 1 ||
+    page > MAX_PAGE
+  ) {
+    return {
+      valid: false,
+      response: res.status(400).json({
+        success: false,
+        error: "VALIDATION_ERROR",
+        message: `The page query parameter must be an integer between 1 and ${MAX_PAGE}.`,
+      }),
+    };
+  }
+
+  return { valid: true, value: page };
+}
+
+module.exports = { requireDB, validate, parsePageQuery };

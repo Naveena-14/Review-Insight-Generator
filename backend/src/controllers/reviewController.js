@@ -11,6 +11,7 @@ const {
 const { parseCsvText } = require("../utils/csvParser");
 const { recomputeProductStats } = require("../services/productStatsService");
 const { predictSentiment } = require("../services/mlClient");
+const { parsePageQuery } = require("../middleware/validate");
 
 const createReviewSchema = z.object({
   productId: z.string().trim().min(2).max(64),
@@ -31,7 +32,9 @@ const updateReviewSchema = z.object({
 
 async function listReviews(req, res, next) {
   try {
-    const page = Math.max(1, Number(req.query.page) || 1);
+    const parsedPage = parsePageQuery(req, res);
+    if (!parsedPage.valid) return parsedPage.response;
+    const page = parsedPage.value;
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
     const search = (req.query.search || "").trim();
     const productId = (req.query.productId || "").trim();
